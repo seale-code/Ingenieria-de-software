@@ -2,6 +2,8 @@
 
 Actualización: **20 de noviembre de 2026**, esquema **v6**, base funcional histórica `53b6ff8` (PR #56 integrado); consolidación DOC-01 sobre `daa9716` (PR #57). Los informes anteriores conservan su fecha y versión.
 
+[Informe final del proyecto para revisión del equipo](INFORME_FINAL.md)
+
 ## Recorrido de lectura
 
 | Documento | Contenido |
