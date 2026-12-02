@@ -46,4 +46,15 @@ python -m scripts.verificar_documentacion
 | 2 | [Plan del sprint](../../../sprint-2/02-sprint-planning/SPRINT_BACKLOG.md) y [formato Daily](../../../sprint-2/03-daily-scrum/REGISTRO_DAILY.md). El registro cita trabajo técnico de Josué. | Los documentos de [Review](../../../sprint-2/02-sprint-planning/SPRINT_REVIEW.md) y [retrospectiva](../../../sprint-2/04-sprint-retrospective/ACTA_RETROSPECTIVA.md) conservan campos de plantilla. |
 | 3 | El [registro del sprint](../../../sprint-3/README.md) reúne responsables, issues y evidencias de integración. | Se conservan el [guion](../../../sprint-3/DEMO_MVP.md) y resultados del incremento. La aprobación y los acuerdos requieren acta o grabación identificable. |
 
+### Reunión de coordinación del equipo por Zoom
+
+Sebastián aportó al expediente de trabajo una captura de Zoom. El equipo conserva la imagen como evidencia privada para la revisión del curso.
+
+| Fuente de asistencia | Participantes |
+|---|---|
+| Nombres visibles en la captura | Sebastián Calderón, Willy Ccatamayo, César Milla y Anderson Delerna. |
+| Confirmación de Sebastián Calderón | Josué Mogollón también asistió. Su recuadro no aparece en la captura aportada. |
+
+Sebastián compartió la evidencia el 1 de diciembre de 2026. La fecha de la sesión, el sprint, el tipo de ceremonia y los acuerdos están por confirmar.
+
 **Para cerrar la issue #65**, el equipo puede aportar por reunión la fecha, participantes, decisión y enlace a la evidencia original. Para la retrospectiva hace falta además el acuerdo de mejora y quién lo asumió. Como mejora de proceso, adjuntar esa información al tablero el mismo día de cada ceremonia.
