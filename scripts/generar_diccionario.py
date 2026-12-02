@@ -3,10 +3,16 @@ import argparse
 from pathlib import Path
 import tempfile
 
+from src.backend.seguridad import inicializar as inicializar_seguridad
 from scripts.iniciar_tienda import preparar_tienda
 from src.database.database import connect_database
 
 DESCRIPCIONES={
+    'operadores':'Cuenta personal, credencial derivada, sede opcional y versión de sesión.',
+    'verificaciones':'Solicitud de verificación telefónica, firma, vencimiento y contador de intentos.',
+    'ventanas':'Consumo y caducidad de cada ventana de limitación.',
+    'auditoria_operaciones':'Identidad, acción y resultado HTTP de las escrituras del panel.',
+    'plazos_compra':'Fecha límite total de asignación para un pedido verificado.',
     'categorias':'Clasificación del catálogo.', 'productos':'Identidad y categoría del producto.',
     'sucursales':'Locales de atención y coordenadas geográficas.',
     'inventario':'Saldo físico del par producto/sucursal; disponible se calcula restando reservas activas.',
@@ -31,10 +37,11 @@ DESCRIPCIONES={
 
 def generar():
     lineas=['# Diccionario de datos v6','',
-        'Generado con `python -m scripts.generar_diccionario` desde una base temporal migrada y el módulo de pedidos inicializado. No contiene datos de clientes ni una copia de la base operativa.','',
+        'Generado con `python -m scripts.generar_diccionario` desde una base temporal migrada y el módulo de pedidos y la extensión de seguridad inicializados. No contiene datos de clientes ni una copia de la base operativa.','',
         '[Modelo y reglas](MODELO_DATOS.md). `NN` refleja la declaración NOT NULL de SQLite; las claves primarias tienen además su semántica propia. Los CHECK, índices parciales y triggers se consultan en las migraciones.','']
     with tempfile.TemporaryDirectory() as temp:
         path=Path(temp)/'esquema.sqlite3';preparar_tienda(path)
+        inicializar_seguridad(path)
         with connect_database(path,read_only=True) as db:
             tablas=[f[0] for f in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
             lineas.extend([f'**{len(tablas)} tablas**, `application_id=1229867841`, `user_version=6`.',''])
