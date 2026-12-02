@@ -2,7 +2,9 @@
 
 [Diccionario completo](DICCIONARIO_DATOS_V6.md) · [Migraciones](../../src/database/migrations) · [Logística](../LOGISTICA_SUCURSALES.md)
 
-Base funcional `53b6ff8`. SQLite mantiene 20 tablas, claves foráneas habilitadas, `application_id=1229867841` y `user_version=6`. Las vistas se dividen por responsabilidad para mantener legibilidad; las relaciones exactas y campos están en el diccionario generado.
+DOC-04, revisión sobre `8f9c5c5`. La tienda inicializada mantiene 25 tablas (20 de negocio y cinco de seguridad), claves foráneas habilitadas, `application_id=1229867841` y `user_version=6`. Las vistas se dividen por responsabilidad para mantener legibilidad; las relaciones exactas y campos están en el diccionario generado.
+
+[Clases del backend](CLASES_BACKEND.md) · [PDF de clases](CLASES_BACKEND.pdf) · [ER físico editable](ER_SQLITE.md) · [PDF de relaciones](ER_SQLITE.pdf)
 
 ## Catálogo y existencias
 
@@ -49,9 +51,10 @@ La FK de reserva hacia pedido es `pedido_id → pedidos.id`. La antigua FK compu
 erDiagram
     direction TB
     PEDIDOS ||--o{ HISTORIAL_ASIGNACIONES : intentos
-    PEDIDOS ||--|| CONTROL_RESERVAS : controla
+    PEDIDOS ||--o| CONTROL_RESERVAS : controla
     HISTORIAL_ASIGNACIONES ||--o| CONTROL_RESERVAS : vigente
-    SUCURSALES ||--o{ HISTORIAL_ASIGNACIONES : origen_destino
+    SUCURSALES |o--o{ HISTORIAL_ASIGNACIONES : origen
+    SUCURSALES |o--o{ HISTORIAL_ASIGNACIONES : destino
     SUCURSALES ||--o| S2_CAPACIDADES : configura
 ```
 

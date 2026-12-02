@@ -1,10 +1,24 @@
 # Diccionario de datos v6
 
-Generado con `python -m scripts.generar_diccionario` desde una base temporal migrada y el módulo de pedidos inicializado. No contiene datos de clientes ni una copia de la base operativa.
+Generado con `python -m scripts.generar_diccionario` desde una base temporal migrada y el módulo de pedidos y la extensión de seguridad inicializados. No contiene datos de clientes ni una copia de la base operativa.
 
 [Modelo y reglas](MODELO_DATOS.md). `NN` refleja la declaración NOT NULL de SQLite; las claves primarias tienen además su semántica propia. Los CHECK, índices parciales y triggers se consultan en las migraciones.
 
-**20 tablas**, `application_id=1229867841`, `user_version=6`.
+**25 tablas**, `application_id=1229867841`, `user_version=6`.
+
+## `auditoria_operaciones`
+
+Identidad, acción y resultado HTTP de las escrituras del panel.
+
+| Campo | Tipo | PK (orden) | NN | Predeterminado SQL |
+|---|---|---:|---|---|
+| `id` | INTEGER | 1 | No | — |
+| `usuario` | TEXT | 0 | Sí | — |
+| `ruta` | TEXT | 0 | Sí | — |
+| `metodo` | TEXT | 0 | Sí | — |
+| `accion` | TEXT | 0 | No | — |
+| `estado` | INTEGER | 0 | No | — |
+| `fecha` | TEXT | 0 | Sí | CURRENT_TIMESTAMP |
 
 ## `catalogo_comercial`
 
@@ -191,6 +205,20 @@ Claves foráneas:
 - (reserva_id) → reservas_stock(id); ON DELETE RESTRICT.
 - (pedido_id) → pedidos(id); ON DELETE RESTRICT.
 
+## `operadores`
+
+Cuenta personal, credencial derivada, sede opcional y versión de sesión.
+
+| Campo | Tipo | PK (orden) | NN | Predeterminado SQL |
+|---|---|---:|---|---|
+| `usuario` | TEXT | 1 | No | — |
+| `hash` | TEXT | 0 | Sí | — |
+| `sucursal` | TEXT | 0 | No | — |
+| `version` | TEXT | 0 | Sí | — |
+
+Claves foráneas:
+- (sucursal) → sucursales(codigo); ON DELETE NO ACTION.
+
 ## `pedidos`
 
 Código privado, sucursal vigente y estado operativo del pedido.
@@ -225,6 +253,18 @@ Contacto, dirección, distrito, cotización y totales confirmados; inmutable.
 
 Claves foráneas:
 - (pedido_id) → pedidos(id); ON DELETE RESTRICT.
+
+## `plazos_compra`
+
+Fecha límite total de asignación para un pedido verificado.
+
+| Campo | Tipo | PK (orden) | NN | Predeterminado SQL |
+|---|---|---:|---|---|
+| `pedido_id` | INTEGER | 1 | No | — |
+| `limite` | TEXT | 0 | Sí | — |
+
+Claves foráneas:
+- (pedido_id) → pedidos(id); ON DELETE NO ACTION.
 
 ## `politica_reservas`
 
@@ -333,4 +373,26 @@ Locales de atención y coordenadas geográficas.
 | `nombre` | TEXT | 0 | Sí | — |
 | `latitud` | REAL | 0 | Sí | — |
 | `longitud` | REAL | 0 | Sí | — |
+
+## `ventanas`
+
+Consumo y caducidad de cada ventana de limitación.
+
+| Campo | Tipo | PK (orden) | NN | Predeterminado SQL |
+|---|---|---:|---|---|
+| `llave` | TEXT | 1 | No | — |
+| `hasta` | INTEGER | 0 | Sí | — |
+| `total` | INTEGER | 0 | Sí | — |
+
+## `verificaciones`
+
+Solicitud de verificación telefónica, firma, vencimiento y contador de intentos.
+
+| Campo | Tipo | PK (orden) | NN | Predeterminado SQL |
+|---|---|---:|---|---|
+| `solicitud` | TEXT | 1 | No | — |
+| `telefono` | TEXT | 0 | Sí | — |
+| `hasta` | INTEGER | 0 | Sí | — |
+| `digest` | TEXT | 0 | No | — |
+| `intentos` | INTEGER | 0 | Sí | 0 |
 
