@@ -4,6 +4,8 @@
 
 ## Validación vigente
 
+- [Pruebas y evidencias Scrum por sprint, 1 de diciembre de 2026](cierre-2026-12-01/README.md).
+
 - [Documentación, respaldo, medición y verificación v6](../05-pruebas/VALIDACION_V6.md).
 - [Logística integrada en #56](2026-11-16_logistica-sucursales.md).
 - [Análisis de seguridad](../08-seguridad/README.md).
