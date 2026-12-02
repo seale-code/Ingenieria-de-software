@@ -68,6 +68,8 @@ python -m scripts.verificar_documentacion
 
 Las pruebas y mediciones crean bases temporales, independientes de la base operativa. Los percentiles locales no son un SLA de Internet ni un benchmark de los sistemas reales de Inkafarma.
 
+El workflow [CI](../../.github/workflows/ci.yml) ejecuta las pruebas Python/API y de navegador, los validadores del MVP y logística, y la verificación documental en cada pull request y actualización de `main`. Tras fusionar el workflow, revisar su primera ejecución en GitHub antes de configurarlo como protección obligatoria de rama.
+
 ## Repetir el análisis de seguridad
 
 Ejecutar `python -m scripts.analizar_seguridad` para verificar los controles actuales en bases temporales. Consultar el [informe de remediación](../08-seguridad/REMEDIACION.md).
