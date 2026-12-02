@@ -79,7 +79,7 @@ Las restantes alertas se relacionaron principalmente con `assert`, imports/invoc
 
 ### 4.2. pip-audit
 
-pip-audit 2.10.2? No. La versión registrada en la evaluación inicial fue **2.10.1**. En esa ejecución se auditaron siete paquetes del inventario de ejecución y cuatro herramientas adicionales del inventario de pruebas. No se reportaron avisos de vulnerabilidades para las versiones consultadas en PyPI en la fecha de la evaluación.
+La versión de pip-audit registrada en la evaluación inicial fue **2.10.1**. En esa ejecución se auditaron siete paquetes del inventario de ejecución y cuatro herramientas adicionales del inventario de pruebas. No se reportaron avisos de vulnerabilidades para las versiones consultadas en PyPI en la fecha de la evaluación.
 
 La ausencia de avisos en esa consulta no garantiza que no existan vulnerabilidades desconocidas, problemas en componentes nativos o riesgos en versiones futuras. Los inventarios representan las versiones evaluadas y deben actualizarse cuando cambien las dependencias o el entorno.
 
