@@ -190,6 +190,8 @@ La ejecución registrada el 1 de diciembre sobre `8f9c5c5` informa 334 pruebas P
 - Revisar dependencias y evidencias de remediación ante actualizaciones.
 - No usar datos reales durante las pruebas. Antes de producción se requiere validar HTTPS en el dominio, copias externas, retención de datos y recuperación.
 
+El workflow [CI](../../.github/workflows/ci.yml) ejecuta las pruebas Python/API y de navegador, los validadores del MVP y logística, y la verificación documental en cada pull request y actualización de `main`. Tras fusionar el workflow, revisar su primera ejecución en GitHub antes de configurarlo como protección obligatoria de rama.
+
 ## Repetir el análisis de seguridad
 
 Ejecutar `python -m scripts.analizar_seguridad` para verificar los controles actuales en bases temporales. Consultar el [informe de remediación](../08-seguridad/REMEDIACION.md).
