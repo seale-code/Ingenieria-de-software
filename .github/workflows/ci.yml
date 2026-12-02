@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -47,4 +49,6 @@ jobs:
         run: python -m scripts.validar_logistica
 
       - name: Verify documentation references
-        run: python -m scripts.verificar_documentacion
+        env:
+          DOCS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python -m scripts.verificar_documentacion --base "$DOCS_BASE"
